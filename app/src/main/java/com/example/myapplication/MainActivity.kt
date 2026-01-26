@@ -167,7 +167,6 @@ fun UserDataHeader(fullName: String, title: String) {
         Text(
             text = title,
             fontSize = 18.sp,
-            color = MaterialTheme.colorScheme.secondary
         )
     }
 }
@@ -178,7 +177,8 @@ fun InfoRow(icon: ImageVector, label: String, value: String) {
         modifier = Modifier
             .fillMaxWidth()
             .padding(vertical = 8.dp, horizontal = 16.dp),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.Start
     ) {
         Icon(
             imageVector = icon,
@@ -211,12 +211,13 @@ fun UserProfileScreen(state: String) {
         ) {
         UserDataHeader(fullName = "Alimhan", title = "Android Developer")
 
-        Text(state, fontSize = 30.sp)
+        Text(state, fontSize = 30.sp, modifier = Modifier.padding(24.dp))
 
         LazyColumn(
-            horizontalAlignment = Alignment.CenterHorizontally,
+            horizontalAlignment = Alignment.Start,
             modifier = Modifier.fillMaxWidth(),
-            contentPadding = PaddingValues(bottom = 16.dp)
+            contentPadding = PaddingValues(horizontal = 60.dp),
+
         ) {
             items(infoList) { info ->
                 InfoRow(icon = info.first, label = info.second, value = info.third)
